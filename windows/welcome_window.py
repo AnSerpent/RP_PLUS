@@ -1,12 +1,11 @@
 import customtkinter as ctk
-from core.theme import (
-    PANEL, TEXT, TEXT_MUTED, ACCENT, ACCENT_HOVER
-)
+
+from core import theme
 
 
 class WelcomeWindow(ctk.CTkToplevel):
     def __init__(self, master):
-        super().__init__(master, fg_color=PANEL)
+        super().__init__(master, fg_color=theme.PANEL)
 
         self.title("Добро пожаловать!")
         self.geometry("500x400")
@@ -14,10 +13,7 @@ class WelcomeWindow(ctk.CTkToplevel):
 
         # Заголовок
         self.header_label = ctk.CTkLabel(
-            self,
-            text="Добро пожаловать в RP+",
-            text_color=TEXT,
-            font=("Arial", 22, "bold")
+            self, text="Добро пожаловать в RP+", text_color=theme.TEXT, font=("Arial", 22, "bold")
         )
         self.header_label.pack(pady=(40, 20))
 
@@ -29,10 +25,10 @@ class WelcomeWindow(ctk.CTkToplevel):
                 "Данная версия не отображает финальное качество продукта\n"
                 "Приятного использования!"
             ),
-            text_color=TEXT_MUTED,
+            text_color=theme.TEXT_MUTED,
             font=("Arial", 14),
             wraplength=400,
-            justify="center"
+            justify="center",
         )
         self.description_label.pack(pady=(0, 30))
 
@@ -40,14 +36,14 @@ class WelcomeWindow(ctk.CTkToplevel):
         self.button = ctk.CTkButton(
             self,
             text="Начать",
-            text_color=TEXT,
+            text_color=theme.TEXT,
             font=("Arial", 16, "bold"),
             width=200,
             height=45,
             corner_radius=10,
-            fg_color=ACCENT,
-            hover_color=ACCENT_HOVER,
-            command=self.destroy
+            fg_color=theme.ACCENT,
+            hover_color=theme.ACCENT_HOVER,
+            command=self.destroy,
         )
         self.button.pack(pady=(0, 20))
 

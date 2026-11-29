@@ -1,5 +1,5 @@
-import sys
 import os
+import sys
 
 
 def resource_path(relative_path):
@@ -14,8 +14,8 @@ def resource_path(relative_path):
     """
     try:
         # Случай 1: запуск из .exe — PyInstaller
-        base_path = sys._MEIPASS
+        base_path = sys._MEIPASS  # type: ignore[attr-defined]
     except AttributeError:
         # Случай 2: обычный запуск — папка с проектом
         base_path = os.path.abspath(".")
-    return os.path.join(base_path, relative_path) 
+    return os.path.join(base_path, relative_path)

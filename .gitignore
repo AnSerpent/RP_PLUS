@@ -26,3 +26,22 @@ dist/
 # Тестовые файлы
 test.json
 test_settings.json
+
+# Инструменты разработки
+.ruff_cache/
+.pytest_cache/
+.pyright/
+.mypy_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Переменные окружения и секреты
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Логи
+*.log

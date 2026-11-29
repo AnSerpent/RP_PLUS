@@ -1,0 +1,8 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "permissions": [
+    // Runtime data belongs to the user. Never edit or replace it silently.
+    { "action": "edit", "resource": "history.json", "effect": "deny" },
+    { "action": "edit", "resource": "settings.json", "effect": "deny" }
+  ]
+}
