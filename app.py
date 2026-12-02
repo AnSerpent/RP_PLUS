@@ -7,8 +7,8 @@ from core.resources import resource_path
 from core.settings import Settings, clamp_scale
 from pages.advanced_page import AdvancedPage
 from pages.deposit_page import DepositPage
+from pages.farm_page import FarmPage
 from pages.settings_page import SettingsPage
-from pages.timers_page import TimersPage
 from windows.welcome_window import WelcomeWindow
 
 
@@ -18,7 +18,7 @@ class App(ctk.CTk):
         self.settings = Settings()
         self.settings_data = self.settings.load()
 
-        self.version = "beta v2.0.0"
+        self.version = "beta v2.1.0"
         self.current_page_name = "deposit"
         self._rebuild_scheduled = False
 
@@ -131,7 +131,7 @@ class App(ctk.CTk):
 
     def _build_pages(self):
         self.deposit_page = DepositPage(self.content_frame)
-        self.timers_page = TimersPage(self.content_frame)
+        self.farm_page = FarmPage(self.content_frame)
         self.advanced_page = AdvancedPage(self.content_frame)
         self.settings_page = SettingsPage(
             self.content_frame,
@@ -142,7 +142,7 @@ class App(ctk.CTk):
 
         self.pages = {
             "deposit": self.deposit_page,
-            "timers": self.timers_page,
+            "farm": self.farm_page,
             "extended": self.advanced_page,
             "settings": self.settings_page,
         }

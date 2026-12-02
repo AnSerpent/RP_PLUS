@@ -7,8 +7,8 @@ import customtkinter as ctk
 from components.settings_about_card import SettingsAboutCard
 from components.settings_appearance_card import SettingsAppearanceCard
 from components.settings_data_card import SettingsDataCard
+from components.settings_farm import SettingsFarm
 from components.settings_main_card import SettingsMainCard
-from components.settings_timers import SettingsTimers
 from core import theme
 from core.settings import SCALE_STEP, Settings, clamp_scale
 from core.storage import Storage, is_valid_history
@@ -115,7 +115,7 @@ class SettingsPage(ctk.CTkFrame):
         self.appearance_card.grid(row=0, column=1, padx=(10, 0), pady=(0, 10), sticky="nsew")
 
         # Ряд 2
-        self.timers_card = SettingsTimers(
+        self.farm_card = SettingsFarm(
             self.container,
             sound=SOUND_TO_LABEL.get(self.settings_data["notification_sound"], "По умолчанию"),
             volume=self.settings_data["sound_volume"],
@@ -124,7 +124,7 @@ class SettingsPage(ctk.CTkFrame):
             on_volume_change=self.handle_volume,
             on_notifications_change=self.handle_notifications,
         )
-        self.timers_card.grid(row=1, column=0, padx=(0, 10), pady=(0, 10), sticky="nsew")
+        self.farm_card.grid(row=1, column=0, padx=(0, 10), pady=(0, 10), sticky="nsew")
 
         self.data_card = SettingsDataCard(
             self.container,
@@ -168,7 +168,7 @@ class SettingsPage(ctk.CTkFrame):
         # select()/deselect() не вызывают command, поэтому рекурсии не будет.
         for switch in (
             self.main_card.notifications_switch,
-            self.timers_card.show_notification_switch,
+            self.farm_card.show_notification_switch,
         ):
             if value:
                 switch.select()
@@ -206,7 +206,7 @@ class SettingsPage(ctk.CTkFrame):
         if self.on_appearance_change is not None:
             self.on_appearance_change()
 
-    # ─── Таймеры ───
+    # ─── Фарм ───
 
     def handle_sound(self, value):
         self.settings_data["notification_sound"] = LABEL_TO_SOUND.get(value, "default")

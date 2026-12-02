@@ -1,7 +1,9 @@
 import customtkinter as ctk
 
+from core import theme
 
-class TimersPage(ctk.CTkFrame):
+
+class FarmPage(ctk.CTkFrame):
     def __init__(self, master):
         super().__init__(master, fg_color="transparent")
 
@@ -9,6 +11,6 @@ class TimersPage(ctk.CTkFrame):
             self,
             text="Эта страница еще не готова, следите за обновлениями!",
             font=("Arial", 20),
-            text_color="white",
+            text_color=theme.TEXT,
         )
         self.placeholder_label.pack(anchor="center", expand=True)

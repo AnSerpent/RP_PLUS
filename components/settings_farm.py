@@ -5,7 +5,7 @@ from core import theme
 from core.resources import resource_path
 
 
-class SettingsTimers(ctk.CTkFrame):
+class SettingsFarm(ctk.CTkFrame):
     def __init__(
         self,
         master,
@@ -29,8 +29,8 @@ class SettingsTimers(ctk.CTkFrame):
         self.header.pack(fill="x", padx=15, pady=(15, 5))
 
         self.header_image = ctk.CTkImage(
-            light_image=Image.open(resource_path("assets/timer.png")),
-            dark_image=Image.open(resource_path("assets/timer.png")),
+            light_image=Image.open(resource_path("assets/farm.png")),
+            dark_image=Image.open(resource_path("assets/farm.png")),
             size=(40, 40),
         )
 
@@ -44,7 +44,7 @@ class SettingsTimers(ctk.CTkFrame):
 
         self.header_title = ctk.CTkLabel(
             self.header_label_frame,
-            text="Таймеры",
+            text="Фарм",
             text_color=theme.TEXT,
             font=("Arial", 16, "bold"),
             anchor="w",
@@ -53,7 +53,7 @@ class SettingsTimers(ctk.CTkFrame):
 
         self.header_subtitle = ctk.CTkLabel(
             self.header_label_frame,
-            text="Настройка таймеров и уведомлений",
+            text="Настройки фарма и уведомлений",
             text_color=theme.TEXT_MUTED,
             font=("Arial", 12),
             anchor="w",

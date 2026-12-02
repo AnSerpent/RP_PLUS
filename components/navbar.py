@@ -43,11 +43,11 @@ class Navbar(ctk.CTkFrame):
             corner_radius=20,
             hover_color=theme.ACCENT_HOVER,
         )
-        self.timers_button = ctk.CTkButton(
+        self.farm_button = ctk.CTkButton(
             self.buttons_frame,
-            text="Таймеры",
+            text="Фарм",
             font=("Arial", 20),
-            command=lambda: self.on_click("timers"),
+            command=lambda: self.on_click("farm"),
             text_color=theme.TEXT,
             height=30,
             corner_radius=20,
@@ -75,13 +75,13 @@ class Navbar(ctk.CTkFrame):
         )
 
         self.deposit_button.pack(side="left", padx=10)
-        self.timers_button.pack(side="left", padx=10)
+        self.farm_button.pack(side="left", padx=10)
         self.extended_button.pack(side="left", padx=10)
         self.settings_button.pack(side="left", padx=10)
 
         self.tabs = {
             "deposit": self.deposit_button,
-            "timers": self.timers_button,
+            "farm": self.farm_button,
             "extended": self.extended_button,
             "settings": self.settings_button,
         }
